@@ -81,7 +81,7 @@ export default function Header() {
       type="button"
       onClick={() => selectLanguage(value)}
       aria-pressed={language === value}
-      className={`min-w-9 whitespace-nowrap rounded-md px-2.5 py-1.5 text-xs font-bold transition-colors ${
+      className={`min-w-7 whitespace-nowrap rounded-md px-1.5 py-1 text-[11px] font-bold transition-colors sm:min-w-9 sm:px-2.5 sm:py-1.5 sm:text-xs ${
         language === value
           ? "bg-white text-[#174A70] shadow-sm"
           : "text-white/85 hover:text-white"
@@ -93,10 +93,10 @@ export default function Header() {
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-white/20 bg-[#009EDB] backdrop-blur">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex h-[76px] items-center justify-between gap-5">
-          <Link href="/" className="flex shrink-0 items-center gap-2.5">
-            <div className="relative flex h-11 w-11 items-center justify-center overflow-hidden">
+      <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8">
+        <div className="flex h-[76px] items-center justify-between gap-2 sm:gap-5">
+          <Link href="/" className="flex shrink-0 items-center gap-1.5 sm:gap-2.5">
+            <div className="relative flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden sm:h-11 sm:w-11">
               <Image
                 src="/logo1.png"
                 alt="One World Hands"
@@ -107,8 +107,8 @@ export default function Header() {
               />
             </div>
             <div className="block leading-tight">
-              <p className="whitespace-nowrap text-base font-bold leading-none tracking-tight text-white">{t.header.brandLine1}</p>
-              <p className="mt-1 whitespace-nowrap text-xs font-semibold uppercase tracking-[0.16em] text-white">{t.header.brandLine2}</p>
+              <p className="whitespace-nowrap text-sm font-bold leading-none tracking-tight text-white sm:text-base">{t.header.brandLine1}</p>
+              <p className="mt-0.5 whitespace-nowrap text-[10px] font-semibold uppercase tracking-[0.14em] text-white sm:mt-1 sm:text-xs sm:tracking-[0.16em]">{t.header.brandLine2}</p>
             </div>
           </Link>
 
@@ -129,8 +129,8 @@ export default function Header() {
             ))}
           </nav>
 
-          <div className="ml-auto flex shrink-0 items-center gap-2.5 lg:ml-0">
-            <div className="hidden overflow-hidden rounded-lg border border-white/30 bg-white/15 p-0.5 sm:flex" aria-label={t.header.language}>
+          <div className="ml-auto flex shrink-0 items-center gap-1.5 sm:gap-2.5 lg:ml-0">
+            <div className="flex overflow-hidden rounded-lg border border-white/30 bg-white/15 p-0.5" aria-label={t.header.language}>
               {languageButton("bn", "বাং")}
               {languageButton("en", "EN")}
             </div>
@@ -187,7 +187,7 @@ export default function Header() {
 
             <Link
               href="/donation-funds"
-              className="hidden h-10 items-center whitespace-nowrap rounded-full bg-[#174A70] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#103652] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#174A70] focus-visible:ring-offset-2 sm:inline-flex"
+              className="inline-flex h-8 items-center whitespace-nowrap rounded-full bg-[#174A70] px-2.5 py-1 text-xs font-semibold text-white transition-colors hover:bg-[#103652] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#174A70] focus-visible:ring-offset-2 sm:h-10 sm:px-5 sm:py-0 sm:text-sm"
             >
               <span>{t.header.donate}</span>
             </Link>
@@ -195,7 +195,7 @@ export default function Header() {
             <button
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full text-white transition-colors hover:bg-white/15 lg:hidden"
+              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-white transition-colors hover:bg-white/15 sm:h-10 sm:w-10 lg:hidden"
               aria-label={t.header.toggleMenu}
               aria-expanded={mobileMenuOpen}
             >
@@ -247,22 +247,6 @@ export default function Header() {
               ))}
 
               <div className="mt-3 space-y-2 border-t border-white/20 pt-4">
-                <div className="flex">
-                  <div className="flex w-full overflow-hidden rounded-lg border border-white/30 bg-white/15 p-0.5" aria-label={t.header.language}>
-                    <div className="flex w-full [&>button]:flex-1">
-                      {languageButton("bn", "বাং")}
-                      {languageButton("en", "EN")}
-                    </div>
-                  </div>
-                </div>
-                <Link
-                  href="/donation-funds"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="flex h-11 w-full items-center justify-center rounded-full bg-[#174A70] px-4 text-sm font-semibold text-white transition-colors hover:bg-[#103652]"
-                >
-                  {t.header.donate}
-                </Link>
-
                 {isAuthenticated ? (
                   <>
                     {userRole === "admin" && (
