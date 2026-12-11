@@ -69,7 +69,7 @@ export default async function Home() {
         <div id="quick-donation" className="scroll-mt-28">
           <Suspense
             fallback={
-              <div className="rounded-4xl border border-neutral-200 bg-white p-6 shadow-sm sm:p-8">
+              <div className="relative z-20 -mt-12 mx-4 rounded-2xl border border-slate-100 bg-white p-6 shadow-xl sm:mx-6 lg:mx-auto lg:max-w-6xl">
                 <p className="text-sm font-semibold text-neutral-900">
                   <T k="home.quickDonation.loading" />
                 </p>
@@ -81,57 +81,6 @@ export default async function Home() {
         </div>
 
         <HomeCommitmentsSection />
-
-        <section aria-labelledby="about-preview-title">
-          <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
-            <div className="mb-9 max-w-2xl">
-              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#174A70]">
-                <T k="home.about.eyebrow" />
-              </p>
-              <h2
-                id="about-preview-title"
-                className="mt-2 text-3xl font-semibold tracking-tight text-[#174A70] sm:text-4xl"
-              >
-                <T k="home.about.title" />
-              </h2>
-            </div>
-
-            <div className="grid items-stretch gap-8 lg:grid-cols-2">
-              <div className="group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-[#D9E2EC] bg-white p-7 transition-shadow duration-200 hover:shadow-[0_18px_42px_-30px_rgba(23,74,112,0.25)] sm:p-8">
-                <div className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-[#009EDB]" />
-                <div>
-                  <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#174A70]">
-                    <T k="home.about.visionLabel" />
-                  </p>
-                  <p className="mt-4 text-lg leading-8 text-[#475569] sm:text-xl">
-                    <T k="home.about.visionBody" />
-                  </p>
-                </div>
-              </div>
-
-              <div className="group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-[#D9E2EC] bg-white p-7 transition-shadow duration-200 hover:shadow-[0_18px_42px_-30px_rgba(23,74,112,0.25)] sm:p-8">
-                <div className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-[#174A70]" />
-                <div>
-                  <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#174A70]">
-                    <T k="home.about.missionLabel" />
-                  </p>
-                  <p className="mt-4 text-lg leading-8 text-[#475569] sm:text-xl">
-                    <T k="home.about.missionBody" />
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            <div className="mt-10 flex justify-center">
-              <a
-                href="/about-us"
-                className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#009EDB] px-7 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#0088be] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#009EDB] focus-visible:ring-offset-2"
-              >
-                <T k="home.about.knowMore" />
-              </a>
-            </div>
-          </div>
-        </section>
 
         <ProgramsCarousel programs={programs} />
 

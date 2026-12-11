@@ -131,8 +131,8 @@ export default function Header() {
 
           <div className="ml-auto flex shrink-0 items-center gap-1.5 sm:gap-2.5 lg:ml-0">
             <div className="flex overflow-hidden rounded-lg border border-white/30 bg-white/15 p-0.5" aria-label={t.header.language}>
-              {languageButton("bn", "বাং")}
               {languageButton("en", "EN")}
+              {languageButton("bn", "বাং")}
             </div>
 
             {isAuthenticated ? (
