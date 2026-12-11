@@ -82,7 +82,7 @@ export default function HeroSection() {
     <section
       aria-label={t.home.hero.sliderLabel}
       aria-roledescription={t.home.hero.sliderRole}
-      className="relative h-[460px] overflow-hidden bg-[#082A45] text-white sm:h-[500px] md:h-[560px]"
+      className="relative h-[460px] min-h-[76vh] overflow-hidden bg-[#082A45] text-white sm:h-[500px] md:h-[560px] md:min-h-0"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
       onMouseDown={(event) => {
@@ -137,7 +137,7 @@ export default function HeroSection() {
         aria-hidden="true"
       />
 
-      <div className="relative mx-auto flex h-full max-w-7xl items-center px-4 pb-20 pt-16 sm:px-8 sm:pb-32 sm:pt-20 lg:px-12">
+      <div className="relative mx-auto flex h-full max-w-7xl items-center px-4 pb-16 pt-16 sm:px-8 md:pb-32 sm:pt-20 lg:px-12">
         {slides.map((slide, index) => (
           <div
             key={slide.id}

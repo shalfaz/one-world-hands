@@ -135,7 +135,7 @@ export default function QuickDonationBox({
   return (
     <section
       aria-labelledby="quick-donate-title"
-      className="relative z-20 -mt-12 scroll-mt-28 px-4 sm:px-6 lg:px-8"
+      className="relative z-20 -mt-10 scroll-mt-28 px-4 sm:px-6 md:-mt-12 lg:px-8"
     >
       <div className="mx-auto max-w-6xl rounded-2xl border border-slate-100 bg-white p-6 shadow-xl">
         <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">

@@ -69,7 +69,7 @@ export default async function Home() {
         <div id="quick-donation" className="scroll-mt-28">
           <Suspense
             fallback={
-              <div className="relative z-20 -mt-12 mx-4 rounded-2xl border border-slate-100 bg-white p-6 shadow-xl sm:mx-6 lg:mx-auto lg:max-w-6xl">
+              <div className="relative z-20 -mt-10 mx-4 rounded-2xl border border-slate-100 bg-white p-6 shadow-xl sm:mx-6 md:-mt-12 lg:mx-auto lg:max-w-6xl">
                 <p className="text-sm font-semibold text-neutral-900">
                   <T k="home.quickDonation.loading" />
                 </p>
