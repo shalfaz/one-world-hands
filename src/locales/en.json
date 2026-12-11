@@ -513,6 +513,30 @@
       "taglineBefore": "For the World, with a",
       "taglineHighlight": "Magic Touch.",
       "description": "Where magic hands unite, wonders arise. We empower individuals and support communities through direct action, education, and collaboration with dignity-first approaches.",
+      "sliderLabel": "Homepage hero",
+      "sliderRole": "carousel",
+      "previousSlide": "Previous slide",
+      "nextSlide": "Next slide",
+      "slideNavigation": "Choose a slide",
+      "goToSlide": "Go to slide",
+      "slides": {
+        "community": {
+          "badge": "COMMUNITY-LED HUMANITARIAN SUPPORT",
+          "title": "For the World, with a Magic Touch.",
+          "description": "Empowering individuals and supporting communities through direct action, education, and dignity-first collaboration.",
+          "primary": "Explore Programs",
+          "secondary": "Donate Now"
+        },
+        "impact": {
+          "badge": "SUSTAINABLE IMPACT",
+          "title": "Practical Support, Shaped Around People.",
+          "description": "Working alongside local partners with evidence-led programs in rapid response, education, and community wellbeing.",
+          "primary": "Our Impact",
+          "secondary": "Get Involved"
+        }
+      },
+      "commitmentsTitle": "Our commitments",
+      "areasTitle": "Our focus areas",
       "aboutButton": "About our work",
       "programsButton": "Explore programs",
       "commitments": {

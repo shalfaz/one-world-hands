@@ -1,6 +1,7 @@
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import HeroSection from "@/components/HeroSection";
+import HomeCommitmentsSection from "@/components/HomeCommitmentsSection";
 import CTASection from "@/components/CTASection";
 import QuickDonationBox from "@/components/QuickDonationBox";
 import ProgramsCarousel from "@/components/ProgramsCarousel";
@@ -78,6 +79,8 @@ export default async function Home() {
             <QuickDonationBox funds={quickDonationFunds} />
           </Suspense>
         </div>
+
+        <HomeCommitmentsSection />
 
         <section aria-labelledby="about-preview-title">
           <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
