@@ -1,158 +1,177 @@
 "use client";
 
 import Link from "next/link";
+import { useEffect, useState } from "react";
 import {
   FaArrowRight,
-  FaChartLine,
-  FaGraduationCap,
-  FaHandshake,
-  FaHeartPulse,
+  FaChevronLeft,
+  FaChevronRight,
 } from "react-icons/fa6";
-import { MdGroupWork } from "react-icons/md";
 import { useLanguage } from "@/context/LanguageContext";
+
+const slideImages = [
+  "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=2400&q=85",
+  "https://images.unsplash.com/photo-1531206715517-5c0ba140b2b8?auto=format&fit=crop&w=2400&q=85",
+];
 
 export default function HeroSection() {
   const { lang, t } = useLanguage();
   const isBn = lang === "bn";
+  const [activeSlide, setActiveSlide] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
 
-  const commitments = [
+  const slides = [
     {
-      id: "dignity",
-      label: t.home.hero.commitments.dignityLabel,
-      detail: t.home.hero.commitments.dignityDetail,
-      icon: FaHandshake,
+      id: "community-support",
+      badge: t.home.hero.slides.community.badge,
+      title: t.home.hero.slides.community.title,
+      description: t.home.hero.slides.community.description,
+      primary: t.home.hero.slides.community.primary,
+      secondary: t.home.hero.slides.community.secondary,
+      primaryHref: "/programs",
+      secondaryHref: "#quick-donation",
     },
     {
-      id: "community",
-      label: t.home.hero.commitments.communityLabel,
-      detail: t.home.hero.commitments.communityDetail,
-      icon: MdGroupWork,
-    },
-    {
-      id: "accountable",
-      label: t.home.hero.commitments.accountableLabel,
-      detail: t.home.hero.commitments.accountableDetail,
-      icon: FaChartLine,
+      id: "sustainable-impact",
+      badge: t.home.hero.slides.impact.badge,
+      title: t.home.hero.slides.impact.title,
+      description: t.home.hero.slides.impact.description,
+      primary: t.home.hero.slides.impact.primary,
+      secondary: t.home.hero.slides.impact.secondary,
+      primaryHref: "#home-impact",
+      secondaryHref: "/contact",
     },
   ];
 
-  const areas = [
-    { id: "rapidResponse", label: t.home.hero.areas.rapidResponse, icon: FaChartLine },
-    { id: "educationSkills", label: t.home.hero.areas.educationSkills, icon: FaGraduationCap },
-    { id: "healthWellbeing", label: t.home.hero.areas.healthWellbeing, icon: FaHeartPulse },
-  ];
+  useEffect(() => {
+    if (isPaused) return;
+
+    const timer = window.setInterval(() => {
+      setActiveSlide((current) => (current + 1) % slides.length);
+    }, 6500);
+
+    return () => window.clearInterval(timer);
+  }, [isPaused, slides.length]);
+
+  const goToSlide = (index: number) => {
+    setActiveSlide((index + slides.length) % slides.length);
+  };
 
   return (
     <section
-      aria-labelledby="hero-title"
-      className="relative overflow-hidden border-b border-transparent bg-[#F7FAFC]"
+      aria-label={t.home.hero.sliderLabel}
+      aria-roledescription={t.home.hero.sliderRole}
+      className="relative min-h-[85vh] overflow-hidden bg-[#082A45] text-white"
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
     >
-      <div className="mx-auto grid max-w-7xl items-stretch gap-12 px-4 py-14 sm:px-6 sm:py-16 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16 lg:px-8 lg:py-20">
-        <div className="flex max-w-2xl flex-col justify-between">
-          <div>
-            <div className="inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-[#D9E2EC] bg-white px-3.5 py-2 text-xs font-semibold tracking-wide text-[#174A70]">
-              <span className="h-2 w-2 shrink-0 rounded-full bg-[#009EDB]" aria-hidden="true" />
-              {t.home.hero.badge}
-            </div>
+      {slides.map((slide, index) => (
+        <div
+          key={slide.id}
+          aria-hidden={index !== activeSlide}
+          className={`absolute inset-0 bg-cover bg-center transition-opacity duration-1000 ${
+            index === activeSlide ? "opacity-100" : "opacity-0"
+          }`}
+          style={{ backgroundImage: `url("${slideImages[index]}")` }}
+        />
+      ))}
+      <div
+        className="absolute inset-0 bg-gradient-to-r from-[#082A45]/90 via-[#082A45]/65 to-transparent"
+        aria-hidden="true"
+      />
+      <div
+        className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#082A45]/45 to-transparent"
+        aria-hidden="true"
+      />
 
+      <div className="relative mx-auto flex min-h-[85vh] max-w-7xl items-center px-6 pb-32 pt-20 sm:px-8 lg:px-12">
+        {slides.map((slide, index) => (
+          <div
+            key={slide.id}
+            aria-hidden={index !== activeSlide}
+            className={`max-w-3xl transition-all duration-700 ${
+              index === activeSlide
+                ? "translate-y-0 opacity-100"
+                : "pointer-events-none absolute translate-y-3 opacity-0"
+            }`}
+          >
+            <p className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-4 py-2 text-xs font-semibold tracking-[0.14em] text-white backdrop-blur-sm sm:text-sm">
+              <span className="h-2 w-2 rounded-full bg-[#39C5F4]" aria-hidden="true" />
+              {slide.badge}
+            </p>
             <h1
-              id="hero-title"
-              className={`mt-6 text-4xl font-semibold tracking-tight text-[#174A70] sm:text-5xl lg:text-6xl ${
-                isBn ? "leading-[1.25]" : "leading-[1.08]"
+              className={`mt-7 max-w-3xl text-4xl font-semibold tracking-tight text-white sm:text-6xl lg:text-7xl ${
+                isBn ? "leading-[1.25]" : "leading-[1.04]"
               }`}
             >
-              {t.home.hero.title}
+              {slide.title}
             </h1>
-
             <p
-              className={`mt-5 max-w-xl text-xl font-medium text-[#334E68] sm:text-2xl ${
+              className={`mt-6 max-w-2xl text-lg text-white/90 sm:text-xl ${
                 isBn ? "leading-relaxed" : "leading-8"
               }`}
             >
-              {t.home.hero.taglineBefore}{" "}
-              <span className="text-[#009EDB]">{t.home.hero.taglineHighlight}</span>
+              {slide.description}
             </p>
-
-            <p
-              className={`mt-5 max-w-xl text-base text-[#475569] sm:text-lg ${
-                isBn ? "leading-relaxed" : "leading-7 sm:leading-8"
-              }`}
-            >
-              {t.home.hero.description}
-            </p>
-
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <Link
-                href="/about-us"
-                className="inline-flex h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#009EDB] px-6 text-sm font-semibold text-white transition-colors hover:bg-[#0088be] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#009EDB] focus-visible:ring-offset-2"
+                href={slide.primaryHref}
+                tabIndex={index === activeSlide ? 0 : -1}
+                className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-[#0099D6] px-7 text-sm font-semibold text-white transition-colors hover:bg-[#0088be] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#082A45]"
               >
-                {t.home.hero.aboutButton}
+                {slide.primary}
                 <FaArrowRight aria-hidden="true" className="text-xs" />
               </Link>
               <Link
-                href="/programs"
-                className="inline-flex h-12 items-center justify-center whitespace-nowrap rounded-full border border-[#D9E2EC] bg-white px-6 text-sm font-semibold text-[#174A70] transition-colors hover:border-[#009EDB] hover:bg-[#EAF6FB] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#009EDB] focus-visible:ring-offset-2"
+                href={slide.secondaryHref}
+                tabIndex={index === activeSlide ? 0 : -1}
+                className="inline-flex h-12 items-center justify-center rounded-full border border-white/60 bg-white/10 px-7 text-sm font-semibold text-white backdrop-blur-sm transition-colors hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#082A45]"
               >
-                {t.home.hero.programsButton}
+                {slide.secondary}
               </Link>
             </div>
           </div>
+        ))}
+      </div>
 
-          <ul className="mt-10 grid gap-4 border-t border-[#D9E2EC] pt-6 sm:grid-cols-3 sm:gap-5">
-            {commitments.map(({ id, label, detail, icon: Icon }) => (
-              <li key={id} className="flex items-start gap-3">
-                <Icon className="mt-0.5 shrink-0 text-base text-[#009EDB]" aria-hidden="true" />
-                <div>
-                  <p className="text-sm font-semibold text-[#174A70]">{label}</p>
-                  <p className={`mt-1 text-xs text-[#627D98] ${isBn ? "leading-relaxed" : "leading-5"}`}>{detail}</p>
-                </div>
-              </li>
+      <div className="absolute inset-x-0 bottom-0 mx-auto flex max-w-7xl items-center justify-between px-6 pb-7 sm:px-8 lg:px-12">
+        <div className="flex items-center gap-3">
+          <button
+            type="button"
+            aria-label={t.home.hero.previousSlide}
+            onClick={() => goToSlide(activeSlide - 1)}
+            className="grid h-11 w-11 place-items-center rounded-full border border-white/35 bg-white/10 text-white backdrop-blur-sm transition-colors hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+          >
+            <FaChevronLeft aria-hidden="true" className="text-sm" />
+          </button>
+          <button
+            type="button"
+            aria-label={t.home.hero.nextSlide}
+            onClick={() => goToSlide(activeSlide + 1)}
+            className="grid h-11 w-11 place-items-center rounded-full border border-white/35 bg-white/10 text-white backdrop-blur-sm transition-colors hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+          >
+            <FaChevronRight aria-hidden="true" className="text-sm" />
+          </button>
+          <div className="ml-2 flex items-center gap-2" aria-label={t.home.hero.slideNavigation}>
+            {slides.map((slide, index) => (
+              <button
+                key={slide.id}
+                type="button"
+                aria-label={`${t.home.hero.goToSlide} ${index + 1}`}
+                aria-current={index === activeSlide ? "true" : undefined}
+                onClick={() => goToSlide(index)}
+                className={`h-2.5 rounded-full transition-all ${
+                  index === activeSlide
+                    ? "w-8 bg-white"
+                    : "w-2.5 bg-white/50 hover:bg-white/80"
+                }`}
+              />
             ))}
-          </ul>
+          </div>
         </div>
-
-        <aside
-          aria-label={t.home.hero.impactLabel}
-          className="relative flex h-full w-full flex-col justify-between overflow-hidden rounded-2xl border border-[#D9E2EC] bg-white p-6 shadow-[0_24px_70px_-45px_rgba(23,74,112,0.25)] sm:p-8 lg:ml-auto lg:max-w-xl"
-        >
-          <div className="absolute inset-x-0 top-0 h-1 bg-[#009EDB]" aria-hidden="true" />
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#174A70]">
-              {t.home.hero.impactLabel}
-            </p>
-            <h2
-              className={`mt-3 max-w-md text-2xl font-semibold tracking-tight text-[#174A70] sm:text-3xl ${
-                isBn ? "leading-relaxed" : "leading-snug"
-              }`}
-            >
-              {t.home.hero.impactTitle}
-            </h2>
-            <p className={`mt-4 max-w-lg text-sm text-[#475569] ${isBn ? "leading-relaxed" : "leading-6"}`}>
-              {t.home.hero.impactBody}
-            </p>
-
-            <div className="mt-8 divide-y divide-[#D9E2EC] border-y border-[#D9E2EC]">
-              {areas.map(({ id, label, icon: Icon }, index) => (
-                <div key={id} className="flex items-center gap-4 py-4">
-                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#EAF6FB] text-[#009EDB]">
-                    <Icon aria-hidden="true" />
-                  </span>
-                  <p className="flex-1 text-sm font-semibold text-[#174A70]">{label}</p>
-                  <span className="text-xs font-medium tabular-nums text-[#627D98]">
-                    0{index + 1}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div className="mt-6 flex items-start gap-3 rounded-xl bg-[#EAF6FB] p-4">
-            <FaHandshake className="mt-0.5 shrink-0 text-[#009EDB]" aria-hidden="true" />
-            <p className={`text-sm text-[#475569] ${isBn ? "leading-relaxed" : "leading-6"}`}>
-              {t.home.hero.impactNote}
-            </p>
-          </div>
-        </aside>
+        <p className="text-xs font-medium tracking-[0.16em] text-white/80 sm:text-sm" aria-live="polite">
+          0{activeSlide + 1} <span className="px-1 text-white/50">/</span> 0{slides.length}
+        </p>
       </div>
     </section>
   );
