@@ -61,6 +61,9 @@ export default function ProgramsCarousel({
           >
             {t.home.programsCarousel.title}
           </h2>
+          <p className="mt-3 max-w-2xl text-base leading-7 text-neutral-700">
+            {t.home.programsCarousel.subtitle}
+          </p>
         </div>
 
         <div

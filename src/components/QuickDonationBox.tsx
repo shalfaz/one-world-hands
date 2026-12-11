@@ -133,154 +133,156 @@ export default function QuickDonationBox({
   }
 
   return (
-    <section aria-labelledby="quick-donate-title" id="quick-donation">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="rounded-2xl border border-[#009EDB] bg-[#009EDB] p-6 shadow-[0_20px_55px_-35px_rgba(23,74,112,0.35)] sm:p-8">
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-            <div>
-              <h2
-                id="quick-donate-title"
-                className="text-2xl font-semibold tracking-tight text-white sm:text-3xl"
-              >
-                {t.home.quickDonation.title}
-              </h2>
-              <p className="mt-2 max-w-xl text-sm leading-6 text-white/75 sm:text-base">
-                {t.home.quickDonation.subtitle}
-              </p>
-            </div>
+    <section
+      aria-labelledby="quick-donate-title"
+      className="relative z-20 -mt-12 scroll-mt-28 px-4 sm:px-6 lg:px-8"
+    >
+      <div className="mx-auto max-w-6xl rounded-2xl border border-slate-100 bg-white p-6 shadow-xl">
+        <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
+          <h2
+            id="quick-donate-title"
+            className="text-xl font-semibold tracking-tight text-[#174A70]"
+          >
+            {t.home.quickDonation.title}
+          </h2>
+          <p className="text-sm text-slate-500">
+            {t.home.quickDonation.subtitle}
+          </p>
+        </div>
+
+        {status.kind === "success" ? (
+          <div
+            className="mt-5 rounded-xl border border-emerald-200 bg-emerald-50 p-5"
+            role="status"
+            aria-live="polite"
+          >
+            <p className="text-sm font-semibold text-[#17634B]">
+              {t.home.quickDonation.successTitle}
+            </p>
+            <p className="mt-2 text-sm leading-6 text-[#174A70]">
+              {t.home.quickDonation.successSavedPrefix}{" "}
+              <span className="font-semibold">৳ {status.amount}</span>{" "}
+              {t.home.quickDonation.successSavedTo}{" "}
+              <span className="font-semibold">{status.fundName}</span>.
+            </p>
+            <p className="mt-2 text-sm leading-6 text-[#174A70]">
+              {t.home.quickDonation.successContactLabel}{" "}
+              <span className="font-semibold">{status.contact}</span>
+            </p>
+            <p className="mt-2 text-xs leading-5 text-[#17634B]">
+              {t.home.quickDonation.successNote}
+            </p>
           </div>
+        ) : (
+          <>
+            {status.kind === "error" && (
+              <div className="mt-4 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
+                {status.message}
+              </div>
+            )}
 
-          {status.kind === "success" ? (
-            <div
-              className="mt-6 rounded-2xl border border-emerald-200 bg-emerald-50 p-6"
-              role="status"
-              aria-live="polite"
+            <form
+              className="mt-5 grid items-end gap-4 md:grid-cols-2 lg:grid-cols-[1.15fr_1fr_0.9fr_auto]"
+              onSubmit={handleSubmit}
             >
-              <p className="text-sm font-semibold text-[#17634B]">
-                {t.home.quickDonation.successTitle}
-              </p>
-              <p className="mt-2 text-sm leading-6 text-[#174A70]">
-                {t.home.quickDonation.successSavedPrefix}{" "}
-                <span className="font-semibold">৳ {status.amount}</span>{" "}
-                {t.home.quickDonation.successSavedTo}{" "}
-                <span className="font-semibold">{status.fundName}</span>.
-              </p>
-              <p className="mt-2 text-sm leading-6 text-[#174A70]">
-                {t.home.quickDonation.successContactLabel}{" "}
-                <span className="font-semibold">{status.contact}</span>
-              </p>
-              <p className="mt-2 text-xs leading-5 text-[#17634B]">
-                {t.home.quickDonation.successNote}
-              </p>
-            </div>
-          ) : (
-            <>
-              {status.kind === "error" && (
-                <div className="mt-6 rounded-2xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
-                  {status.message}
-                </div>
-              )}
-
-              <form
-                className="mt-8 grid items-end gap-4 md:grid-cols-2 lg:grid-cols-[1.15fr_1fr_0.9fr_auto]"
-                onSubmit={handleSubmit}
-              >
-                <div className="flex min-w-0 flex-col gap-2">
-                  <label
-                    htmlFor="donation-fund"
-                    className="whitespace-nowrap text-sm font-medium text-white/90"
-                  >
-                    {t.home.quickDonation.fundLabel} <span className="text-red-500">*</span>
-                  </label>
-                  <select
-                    id="donation-fund"
-                    name="donationFund"
-                    value={fundId}
-                    onChange={(e) => setFundId(e.target.value)}
-                    className="h-12 w-full rounded-lg border border-white/15 bg-white px-4 text-sm text-neutral-900 shadow-sm transition-shadow focus:outline-none focus:ring-2 focus:ring-[#174A70]"
-                  >
-                    <option value="" disabled>
-                      {t.home.quickDonation.fundPlaceholder}
+              <div className="flex min-w-0 flex-col gap-2">
+                <label
+                  htmlFor="donation-fund"
+                  className="whitespace-nowrap text-sm font-medium text-slate-700"
+                >
+                  {t.home.quickDonation.fundLabel} <span className="text-red-500">*</span>
+                </label>
+                <select
+                  id="donation-fund"
+                  name="donationFund"
+                  value={fundId}
+                  onChange={(e) => setFundId(e.target.value)}
+                  className="h-12 w-full rounded-lg border border-slate-200 bg-white px-4 text-sm text-neutral-900 shadow-sm transition-shadow focus:outline-none focus:ring-2 focus:ring-[#0099D6]"
+                >
+                  <option value="" disabled>
+                    {t.home.quickDonation.fundPlaceholder}
+                  </option>
+                  {funds.map((f) => (
+                    <option key={f.id} value={f.id}>
+                      {getFundDisplayName(f)}
                     </option>
-                    {funds.map((f) => (
-                      <option key={f.id} value={f.id}>
-                        {getFundDisplayName(f)}
-                      </option>
-                    ))}
-                  </select>
-                </div>
+                  ))}
+                </select>
+              </div>
 
-                <div className="flex min-w-0 flex-col gap-2">
-                  <label
-                    htmlFor="donor-contact"
-                    className="whitespace-nowrap text-sm font-medium text-white/90"
-                  >
-                    {t.home.quickDonation.contactLabel} <span className="text-red-500">*</span>
-                  </label>
+              <div className="flex min-w-0 flex-col gap-2">
+                <label
+                  htmlFor="donor-contact"
+                  className="whitespace-nowrap text-sm font-medium text-slate-700"
+                >
+                  {t.home.quickDonation.contactLabel} <span className="text-red-500">*</span>
+                </label>
+                <input
+                  id="donor-contact"
+                  name="contact"
+                  type="text"
+                  value={contact}
+                  onChange={(e) => setContact(e.target.value)}
+                  placeholder={t.home.quickDonation.contactPlaceholder}
+                  className="h-12 w-full rounded-lg border border-slate-200 bg-white px-4 text-sm text-neutral-900 shadow-sm transition-shadow placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-[#0099D6]"
+                />
+              </div>
+
+              <div className="flex min-w-0 flex-col gap-2">
+                <label
+                  htmlFor="donation-amount"
+                  className="whitespace-nowrap text-sm font-medium text-slate-700"
+                >
+                  {t.home.quickDonation.amountLabel} <span className="text-red-500">*</span>
+                </label>
+                <div className="relative">
+                  <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-sm font-semibold text-neutral-500">
+                    ৳
+                  </span>
                   <input
-                    id="donor-contact"
-                    name="contact"
-                    type="text"
-                    value={contact}
-                    onChange={(e) => setContact(e.target.value)}
-                    placeholder={t.home.quickDonation.contactPlaceholder}
-                    className="h-12 w-full rounded-lg border border-white/15 bg-white px-4 text-sm text-neutral-900 shadow-sm transition-shadow placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-[#174A70]"
+                    id="donation-amount"
+                    inputMode="numeric"
+                    name="amount"
+                    type="number"
+                    min={1}
+                    value={amount}
+                    onChange={(e) => setAmount(e.target.value)}
+                    className="h-12 w-full rounded-lg border border-slate-200 bg-white pl-8 pr-4 text-sm text-neutral-900 shadow-sm transition-shadow focus:outline-none focus:ring-2 focus:ring-[#0099D6]"
+                    aria-describedby="donation-hint"
                   />
                 </div>
+              </div>
 
-                <div className="flex min-w-0 flex-col gap-2">
-                  <label
-                    htmlFor="donation-amount"
-                    className="whitespace-nowrap text-sm font-medium text-white/90"
-                  >
-                    {t.home.quickDonation.amountLabel} <span className="text-red-500">*</span>
-                  </label>
-                  <div className="relative">
-                    <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-sm font-semibold text-neutral-500">
-                      ৳
-                    </span>
-                    <input
-                      id="donation-amount"
-                      inputMode="numeric"
-                      name="amount"
-                      type="number"
-                      min={1}
-                      value={amount}
-                      onChange={(e) => setAmount(e.target.value)}
-                      className="h-12 w-full rounded-lg border border-white/15 bg-white pl-8 pr-4 text-sm text-neutral-900 shadow-sm transition-shadow focus:outline-none focus:ring-2 focus:ring-[#174A70]"
-                      aria-describedby="donation-hint"
-                    />
-                  </div>
-                </div>
-
-                <div className="flex flex-col gap-2">
-                  <label className="hidden text-sm font-semibold lg:invisible lg:block">
-                    {t.home.quickDonation.donateLabel}
-                  </label>
-                  <button
-                    type="submit"
-                    disabled={submitting}
-                    className="inline-flex h-12 w-full items-center justify-center whitespace-nowrap rounded-full bg-[#EAF6FB] px-7 text-sm font-semibold text-[#174A70] transition-colors hover:bg-white disabled:cursor-not-allowed disabled:opacity-70 focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 lg:w-auto"
-                  >
-                    {submitting
-                      ? t.home.quickDonation.saving
-                      : t.home.quickDonation.submitButton}
-                  </button>
-                </div>
-              </form>
-
-              <p className="mt-4 text-center text-xs text-white/75">
-                {t.home.quickDonation.taxReliefBefore}{" "}
-                <a
-                  href="#"
-                    className="font-semibold text-white underline-offset-2 hover:underline"
+              <div className="flex flex-col gap-2">
+                <label className="hidden text-sm font-semibold lg:invisible lg:block">
+                  {t.home.quickDonation.donateLabel}
+                </label>
+                <button
+                  type="submit"
+                  disabled={submitting}
+                  className="inline-flex h-12 w-full items-center justify-center whitespace-nowrap rounded-lg bg-[#0099D6] px-7 text-sm font-semibold text-white transition-colors hover:bg-[#0088be] disabled:cursor-not-allowed disabled:opacity-70 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0099D6] focus-visible:ring-offset-2 lg:w-auto"
                 >
-                  {t.home.quickDonation.taxReliefLink}
-                </a>
-              </p>
-            </>
-          )}
-        </div>
+                  {submitting
+                    ? t.home.quickDonation.saving
+                    : t.home.quickDonation.submitButton}
+                </button>
+              </div>
+            </form>
+
+            <p
+              id="donation-hint"
+              className="mt-3 text-center text-xs text-slate-500 sm:text-left"
+            >
+              {t.home.quickDonation.taxReliefBefore}{" "}
+              <a
+                href="#"
+                className="font-semibold text-[#174A70] underline-offset-2 hover:underline"
+              >
+                {t.home.quickDonation.taxReliefLink}
+              </a>
+            </p>
+          </>
+        )}
       </div>
     </section>
   );

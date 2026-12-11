@@ -585,7 +585,8 @@
     },
     "about": {
       "eyebrow": "Who we are",
-      "title": "Our Vision & Mission",
+      "title": "Dignity-First Humanitarian Action",
+      "intro": "Empowering communities through trust, transparency, and direct action.",
       "visionLabel": "Vision",
       "visionBody": "A world where every human being has opportunity, dignity, and support to live a better life.",
       "missionLabel": "Mission",
@@ -594,6 +595,7 @@
     },
     "programsCarousel": {
       "title": "Ongoing Programs",
+      "subtitle": "Active initiatives creating direct community impact.",
       "exploreAll": "Explore All Programs"
     },
     "fundsCarousel": {
