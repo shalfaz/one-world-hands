@@ -1,8 +1,6 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { FaArrowRight } from "react-icons/fa6";
 import { useLanguage } from "@/context/LanguageContext";
 
 const slideImages = [
@@ -11,8 +9,7 @@ const slideImages = [
 ];
 
 export default function HeroSection() {
-  const { lang, t } = useLanguage();
-  const isBn = lang === "bn";
+  const { t } = useLanguage();
   const [activeSlide, setActiveSlide] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const mouseStartX = useRef<number | null>(null);
@@ -26,20 +23,12 @@ export default function HeroSection() {
       badge: t.home.hero.slides.community.badge,
       title: t.home.hero.slides.community.title,
       description: t.home.hero.slides.community.description,
-      primary: t.home.hero.slides.community.primary,
-      secondary: t.home.hero.slides.community.secondary,
-      primaryHref: "/programs",
-      secondaryHref: "#quick-donation",
     },
     {
       id: "sustainable-impact",
       badge: t.home.hero.slides.impact.badge,
       title: t.home.hero.slides.impact.title,
       description: t.home.hero.slides.impact.description,
-      primary: t.home.hero.slides.impact.primary,
-      secondary: t.home.hero.slides.impact.secondary,
-      primaryHref: "#home-impact",
-      secondaryHref: "/contact",
     },
   ];
 
@@ -129,7 +118,7 @@ export default function HeroSection() {
         />
       ))}
       <div
-        className="absolute inset-0 bg-gradient-to-r from-[#082A45]/90 via-[#082A45]/65 to-transparent"
+        className="absolute inset-0 bg-gradient-to-r from-[#0A2540]/85 via-[#0A2540]/45 to-transparent"
         aria-hidden="true"
       />
       <div
@@ -137,7 +126,7 @@ export default function HeroSection() {
         aria-hidden="true"
       />
 
-      <div className="relative mx-auto flex h-full max-w-7xl items-center px-4 pb-16 pt-16 sm:px-8 md:pb-32 sm:pt-20 lg:px-12">
+      <div className="relative mx-auto flex h-full max-w-7xl items-center px-5 py-8 sm:px-8 sm:pt-20 md:pb-32 lg:px-12">
         {slides.map((slide, index) => (
           <div
             key={slide.id}
@@ -148,41 +137,16 @@ export default function HeroSection() {
                 : "pointer-events-none absolute translate-y-3 opacity-0"
             }`}
           >
-            <p className="inline-flex whitespace-nowrap items-center gap-2 rounded-full border border-white/30 bg-white/10 px-3 py-1 text-[11px] font-semibold tracking-[0.14em] text-white backdrop-blur-sm sm:px-4 sm:py-2 sm:text-sm">
+            <p className="inline-flex whitespace-nowrap items-center gap-2 rounded-full border border-white/30 bg-white/10 px-3 py-1 text-[11px] font-semibold tracking-[0.14em] text-white backdrop-blur-sm sm:text-xs">
               <span className="h-2 w-2 rounded-full bg-[#39C5F4]" aria-hidden="true" />
               {slide.badge}
             </p>
-            <h1
-              className={`mt-5 max-w-3xl text-2xl font-bold leading-tight tracking-tight text-white sm:mt-7 sm:text-3xl md:text-4xl lg:text-[42px] ${
-                isBn ? "leading-[1.25]" : ""
-              }`}
-            >
+            <h2 className="mt-4 max-w-xl text-xl font-bold leading-snug text-white sm:text-2xl md:text-3xl">
               {slide.title}
-            </h1>
-            <p
-              className={`mt-4 max-w-2xl text-lg text-white/90 sm:mt-6 sm:text-xl ${
-                isBn ? "leading-relaxed" : "leading-8"
-              }`}
-            >
+            </h2>
+            <p className="mt-3 max-w-lg text-xs leading-relaxed text-white/85 sm:text-sm md:text-base">
               {slide.description}
             </p>
-            <div className="mt-6 flex flex-col gap-2 sm:mt-9 sm:flex-row sm:gap-3">
-              <Link
-                href={slide.primaryHref}
-                tabIndex={index === activeSlide ? 0 : -1}
-                className="inline-flex min-h-10 items-center justify-center gap-2 rounded-full bg-[#0099D6] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#0088be] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#082A45] sm:h-12 sm:px-7 sm:py-0"
-              >
-                {slide.primary}
-                <FaArrowRight aria-hidden="true" className="text-xs" />
-              </Link>
-              <Link
-                href={slide.secondaryHref}
-                tabIndex={index === activeSlide ? 0 : -1}
-                className="inline-flex min-h-10 items-center justify-center rounded-full border border-white/60 bg-white/10 px-5 py-2.5 text-sm font-semibold text-white backdrop-blur-sm transition-colors hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#082A45] sm:h-12 sm:px-7 sm:py-0"
-              >
-                {slide.secondary}
-              </Link>
-            </div>
           </div>
         ))}
       </div>
